@@ -1,5 +1,5 @@
 import sys
-from typing import Optional as _Optional, TYPE_CHECKING as _TYPE_CHECKING
+from typing import TYPE_CHECKING as _TYPE_CHECKING
 
 
 if _TYPE_CHECKING:
@@ -10,7 +10,7 @@ from torch.utils._config_module import install_config_module as _install_config_
 
 class load:
     mmap: bool = False
-    endianness: _Optional["_LoadEndianess"] = None
+    endianness: "_LoadEndianess | None" = None
     # MAP_PRIVATE = 2
     mmap_flags: int | None = None if sys.platform == "win32" else 2
     calculate_storage_offsets: bool = False
