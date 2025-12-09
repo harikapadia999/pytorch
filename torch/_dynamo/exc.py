@@ -641,6 +641,14 @@ def augment_exc_message(exc: Exception, msg: str = "\n", export: bool = False) -
 
     old_msg = "" if len(exc.args) == 0 else str(exc.args[0])
 
+    # Add HOP context right after the first line if present
+    if hasattr(exc, "_hop_name"):
+        lines = old_msg.split('\n', 1)
+        if len(lines) == 2:
+            old_msg = f"{lines[0]}\n  Higher Order Operator: {exc._hop_name}\n{lines[1]}"  # type: ignore[attr-defined]
+        else:
+            old_msg = f"{old_msg}\n  Higher Order Operator: {exc._hop_name}"  # type: ignore[attr-defined]
+
     if isinstance(exc, KeyError):
         exc.args = (KeyErrorMsg(old_msg + msg),) + exc.args[1:]
     else:
