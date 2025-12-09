@@ -1,6 +1,4 @@
 #define TORCH_ASSERT_ONLY_METHOD_OPERATORS
-#include <ATen/core/Tensor.h>
-#include <ATen/Parallel.h>
 #include <torch/library.h>
 #include <ATen/native/quantized/cpu/QuantizedOps.h>
 #include <c10/util/irange.h>
@@ -15,7 +13,6 @@
 #include <ATen/ops/quantized_batch_norm_native.h>
 #endif
 
-#include <algorithm>
 
 namespace at::native {
 

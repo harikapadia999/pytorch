@@ -1,15 +1,9 @@
 #define TORCH_ASSERT_ONLY_METHOD_OPERATORS
-#include <ATen/core/Tensor.h>
 #include <ATen/Context.h>
 #include <ATen/Dispatch.h>
 #include <ATen/TensorIterator.h>
 #include <ATen/native/cpu/Loops.h>
-#include <ATen/native/quantized/AffineQuantizer.h>
-#include <ATen/native/quantized/cpu/init_qnnpack.h>
-#include <ATen/native/quantized/cpu/QnnpackUtils.h>
 #include <ATen/native/quantized/cpu/QuantizedOps.h>
-#include <c10/util/irange.h>
-#include <caffe2/utils/threadpool/pthreadpool-cpp.h>
 #include <torch/library.h>
 
 #ifndef AT_PER_OPERATOR_HEADERS
@@ -21,7 +15,6 @@
 #include <ATen/ops/hardtanh_native.h>
 #include <ATen/ops/leaky_relu_native.h>
 #include <ATen/ops/prelu.h>
-#include <ATen/ops/prelu_native.h>
 #include <ATen/ops/quantize_per_tensor.h>
 #include <ATen/ops/relu_native.h>
 #endif

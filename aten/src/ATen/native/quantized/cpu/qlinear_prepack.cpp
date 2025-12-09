@@ -1,18 +1,12 @@
 #define TORCH_ASSERT_ONLY_METHOD_OPERATORS
 #include <ATen/Context.h>
-#include <ATen/core/Tensor.h>
 #include <ATen/cpp_custom_type_hack.h>
 #include <ATen/native/mkldnn/MKLDNNCommon.h>
 #include <ATen/native/quantized/PackedParams.h>
-#include <ATen/native/quantized/cpu/ACLUtils.h>
 #include <ATen/native/quantized/cpu/OnednnUtils.h>
-#include <ATen/native/quantized/cpu/QnnpackUtils.h>
 #include <ATen/native/quantized/cpu/QuantUtils.h>
 #include <ATen/native/quantized/cpu/fbgemm_utils.h>
-#include <ATen/native/quantized/cpu/init_qnnpack.h>
 #include <ATen/native/quantized/library.h>
-#include <ATen/quantized/Quantizer.h>
-#include <torch/custom_class.h>
 #include <torch/library.h>
 
 #ifndef AT_PER_OPERATOR_HEADERS
@@ -26,12 +20,10 @@
 #include <ATen/ops/dequantize.h>
 #include <ATen/ops/empty.h>
 #include <ATen/ops/quantize_per_tensor.h>
-#include <ATen/ops/zeros.h>
 #endif
 
 #include <c10/util/irange.h>
 
-#include <algorithm>
 #include <utility>
 #include <vector>
 

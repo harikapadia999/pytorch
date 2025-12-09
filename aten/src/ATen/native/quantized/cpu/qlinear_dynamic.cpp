@@ -1,33 +1,24 @@
 #define TORCH_ASSERT_ONLY_METHOD_OPERATORS
-#include <ATen/core/Tensor.h>
 #include <ATen/Context.h>
 #include <ATen/Parallel.h>
 #include <ATen/native/quantized/cpu/fbgemm_utils.h>
-#include <ATen/native/quantized/cpu/QnnpackUtils.h>
 #include <ATen/native/quantized/cpu/OnednnUtils.h>
-#include <ATen/native/quantized/cpu/ACLUtils.h>
 #include <ATen/native/quantized/cpu/QuantUtils.h>
 #include <ATen/native/quantized/library.h>
 #include <ATen/native/quantized/PackedParams.h>
 #include <ATen/native/mkldnn/MKLDNNCommon.h>
-#include <caffe2/utils/threadpool/pthreadpool-cpp.h>
 #include <torch/library.h>
 
 #ifndef AT_PER_OPERATOR_HEADERS
 #include <ATen/Functions.h>
 #else
-#include <ATen/ops/_empty_affine_quantized.h>
-#include <ATen/ops/aminmax.h>
 #include <ATen/ops/empty.h>
-#include <ATen/ops/fbgemm_linear_fp16_weight_fp32_activation_native.h>
 #include <ATen/ops/fbgemm_linear_fp16_weight_native.h>
 #include <ATen/ops/fbgemm_pack_gemm_matrix_fp16_native.h>
-#include <ATen/ops/quantize_per_tensor.h>
 #endif
 
 #include <c10/util/irange.h>
 
-#include <algorithm>
 #include <string>
 #include <type_traits>
 

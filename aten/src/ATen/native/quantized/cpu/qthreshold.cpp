@@ -1,5 +1,4 @@
 #define TORCH_ASSERT_ONLY_METHOD_OPERATORS
-#include <ATen/core/Tensor.h>
 #include <torch/library.h>
 #include <ATen/native/quantized/cpu/QuantizedOps.h>
 
@@ -11,7 +10,6 @@
 #include <ATen/ops/threshold_native.h>
 #endif
 
-#include <algorithm>
 
 namespace at::native {
 

@@ -2,19 +2,13 @@
 #include <ATen/Context.h>
 #include <ATen/Parallel.h>
 #include <ATen/TensorOperators.h>
-#include <ATen/core/Tensor.h>
 #include <ATen/core/List.h>
 #include <ATen/native/mkldnn/MKLDNNCommon.h>
 #include <ATen/native/quantized/PackedParams.h>
-#include <ATen/native/quantized/cpu/ACLUtils.h>
 #include <ATen/native/quantized/cpu/OnednnUtils.h>
-#include <ATen/native/quantized/cpu/QnnpackUtils.h>
-#include <ATen/native/quantized/cpu/QuantUtils.h>
-#include <ATen/native/quantized/cpu/XnnpackUtils.h>
 #include <ATen/native/quantized/cpu/fbgemm_utils.h>
 #include <ATen/native/quantized/cpu/qlinear.h>
 #include <ATen/native/quantized/library.h>
-#include <caffe2/utils/threadpool/pthreadpool-cpp.h>
 #include <torch/library.h>
 
 #ifndef AT_PER_OPERATOR_HEADERS
@@ -22,11 +16,7 @@
 #include <ATen/NativeFunctions.h>
 #else
 #include <ATen/ops/_empty_affine_quantized.h>         // for _empty_affine_q...
-#include <ATen/ops/_empty_affine_quantized_native.h>  // for empty_affine_qu...
 #include <ATen/ops/empty.h>                           // for empty
-#include <ATen/ops/quantize_per_channel_native.h>     // for quantize_per_ch...
-#include <ATen/ops/quantize_per_tensor_native.h>      // for quantize_per_te...
-#include <ATen/ops/zeros.h>
 #include <ATen/ops/_weight_int4pack_mm_for_cpu.h>
 #include <ATen/ops/linear.h>
 #include <ATen/ops/relu.h>
@@ -40,7 +30,6 @@
 
 #include <c10/util/irange.h>
 
-#include <algorithm>
 #include <string>
 
 #ifdef USE_FBGEMM

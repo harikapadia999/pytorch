@@ -1,5 +1,4 @@
 #define TORCH_ASSERT_ONLY_METHOD_OPERATORS
-#include <ATen/core/Tensor.h>
 #include <ATen/Context.h>
 #include <ATen/Dispatch.h>
 #include <ATen/Parallel.h>
@@ -17,11 +16,9 @@
 
 #include <c10/util/irange.h>
 
-#include <algorithm>
 #include <cmath>
 #include <vector>
 
-#include <ATen/native/quantized/cpu/QnnpackUtils.h>
 
 namespace at::native {
 

@@ -1,16 +1,9 @@
 #define TORCH_ASSERT_ONLY_METHOD_OPERATORS
-#include <algorithm>
 
-#include <ATen/core/Tensor.h>
-#include <ATen/core/ivalue.h>
-#include <ATen/Parallel.h>
-#include <ATen/SmallVector.h>
 #include <ATen/native/quantized/PackedParams.h>
 #include <ATen/native/quantized/cpu/fbgemm_utils.h>
-#include <ATen/native/quantized/cpu/QnnpackUtils.h>
 #include <ATen/native/quantized/cpu/OnednnUtils.h>
 #include <ATen/native/quantized/cpu/QuantUtils.h>
-#include <c10/util/irange.h>
 #include <torch/library.h>
 
 #ifndef AT_PER_OPERATOR_HEADERS

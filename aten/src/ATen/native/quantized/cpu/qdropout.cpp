@@ -1,7 +1,4 @@
-#include <ATen/ATen.h>
-#include <ATen/NativeFunctions.h>
 #include <torch/library.h>
-#include <ATen/quantized/Quantizer.h>
 #include <ATen/native/quantized/cpu/QuantizedOps.h>
 
 namespace at::native {

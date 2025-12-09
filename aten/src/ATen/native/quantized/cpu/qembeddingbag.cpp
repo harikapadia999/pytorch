@@ -1,17 +1,13 @@
 #define TORCH_ASSERT_ONLY_METHOD_OPERATORS
-#include <ATen/core/Tensor.h>
 #include <ATen/native/quantized/cpu/EmbeddingPackedParams.h>
 #include <ATen/native/quantized/cpu/fbgemm_utils.h>
 #include <ATen/native/quantized/cpu/qembeddingbag.h>
-#include <ATen/native/quantized/library.h>
 #include <torch/library.h>
 #ifdef USE_FBGEMM
-#include <fbgemm/Fbgemm.h>
 #include <fbgemm/FbgemmEmbedding.h>
 #endif
 
 #include <ATen/Parallel.h>
-#include <ATen/Utils.h>
 #include <c10/util/irange.h>
 
 #include <array>
